@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій розклад на тиждень</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --header-color: #2c3e50;
+            --border-color: #dcdde1;
+            --study-color: #e1f5fe;
+            --sport-color: #e8f5e9;
+            --hobby-color: #fff3e0;
+            --rest-color: #f3e5f5;
+            --accent-color: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Налаштування CSS Grid */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .day-header {
+            background-color: var(--header-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .activities {
+            padding: 10px;
+        }
+
+        .activity {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .activity:hover {
+            filter: brightness(0.95);
+        }
+
+        .time {
+            font-weight: bold;
+            color: #555;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        /* Кольори для категорій */
+        .study { background-color: var(--study-color); }
+        .sport { background-color: var(--sport-color); }
+        .programming { background-color: var(--hobby-color); }
+        .rest { background-color: var(--rest-color); }
+
+        /* Адаптивність для телефонів */
+        @media (max-width: 600px) {
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📅 Мій тижневий розклад</h1>
+
+    <div class="schedule-grid">
+        <!-- Понеділок -->
+        <div class="day-card">
+            <div class="day-header">Понеділок</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">07:00</span> 🌅 Підйом</div>
+                <div class="activity study"><span class="time">08:00</span> 🏫 Уроки</div>
+                <div class="activity study"><span class="time">14:00</span> ✍️ Домашка</div>
+                <div class="activity sport"><span class="time">19:00</span> 🏋️ Тренування</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+
+        <!-- Вівторок -->
+        <div class="day-card">
+            <div class="day-header" style="background-color: #2980b9;">Вівторок</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">07:00</span> 🌅 Підйом</div>
+                <div class="activity study"><span class="time">08:00</span> 🏫 Уроки</div>
+                <div class="activity study"><span class="time">14:00</span> ✍️ Домашка</div>
+                <div class="activity programming"><span class="time">18:10</span> 💻 Програмування</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+
+        <!-- Середа -->
+        <div class="day-card">
+            <div class="day-header">Середа</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">07:00</span> 🌅 Підйом</div>
+                <div class="activity study"><span class="time">08:00</span> 🏫 Уроки</div>
+                <div class="activity study"><span class="time">14:00</span> ✍️ Домашка</div>
+                <div class="activity sport"><span class="time">19:00</span> 🏋️ Тренування</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+
+        <!-- Четвер -->
+        <div class="day-card">
+            <div class="day-header" style="background-color: #2980b9;">Четвер</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">07:00</span> 🌅 Підйом</div>
+                <div class="activity study"><span class="time">08:00</span> 🏫 Уроки</div>
+                <div class="activity study"><span class="time">14:00</span> ✍️ Домашка</div>
+                <div class="activity programming"><span class="time">18:10</span> 💻 Програмування</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+
+        <!-- П'ятниця -->
+        <div class="day-card">
+            <div class="day-header">П'ятниця</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">07:00</span> 🌅 Підйом</div>
+                <div class="activity study"><span class="time">08:00</span> 🏫 Уроки</div>
+                <div class="activity study"><span class="time">14:00</span> ✍️ Домашка</div>
+                <div class="activity sport"><span class="time">19:00</span> 🏋️ Тренування</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+
+        <!-- Субота -->
+        <div class="day-card">
+            <div class="day-header" style="background-color: #8e44ad;">Субота</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">12:00</span> ☕ Підйом</div>
+                <div class="activity rest"><span class="time">День</span> 🎮 Відпочинок</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+
+        <!-- Неділя -->
+        <div class="day-card">
+            <div class="day-header" style="background-color: #8e44ad;">Неділя</div>
+            <div class="activities">
+                <div class="activity rest"><span class="time">12:00</span> ☕ Підйом</div>
+                <div class="activity rest"><span class="time">День</span> 🌳 Відпочинок</div>
+                <div class="activity rest"><span class="time">23:00</span> 😴 Сон</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
